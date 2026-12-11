@@ -3,3 +3,4 @@ p6_starter/
 # Windows download markers
 *:Zone.Identifier
 __pycache__/
+raw/
