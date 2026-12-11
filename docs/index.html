@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Askari Husaini · Robotics Portfolio</title>
+  <meta name="description" content="Path planning, dynamics, forward and inverse kinematics, built from scratch and run on an MBot Omni and a Trossen RX200 arm.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Askari Husaini</a>
+    <ul>
+      <li><a href="#pitch">Pitch</a></li>
+      <li><a href="#how">How I work</a></li>
+      <li><a href="#p1">Planning</a></li>
+      <li><a href="#p2">Dynamics</a></li>
+      <li><a href="#p3">Forward kinematics</a></li>
+      <li><a href="#p4">Inverse kinematics</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================================================================ hero -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Robotics portfolio · EECS 367 AutoRob · Fall 2026</p>
+      <h1>I build robot software<br><span>from the wire up.</span></h1>
+      <p class="lede">
+        Over four projects I wrote a complete robotics stack: a publish/subscribe middleware,
+        an A* path planner, a rigid-body arm simulator, and forward and inverse kinematics.
+        I wrote all of it in plain Python, with no ROS, no NumPy and no physics or kinematics
+        libraries. Then I ran it on two real robots.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>systems, each one built on the one before it</span></div>
+        <div class="stat"><b>0</b><span>robotics, math or physics libraries used</span></div>
+        <div class="stat"><b>1</b><span>middleware I wrote and reused across all four projects</span></div>
+        <div class="stat"><b>2</b><span>real robots: an MBot Omni and a Trossen RX200 arm</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================ pitch -->
+  <section class="pitch" id="pitch">
+    <div class="wrap cols">
+      <div>
+        <p class="eyebrow">The pitch</p>
+        <h2>What I'd build with $20M</h2>
+        <p>
+          A two-minute pitch in the MHacks style. It covers the problem, the system I would
+          build, and how I'd measure whether it worked.
+        </p>
+        <ul class="pitch-points">
+          <li><b>The opportunity</b>[One sentence: the need or problem.]</li>
+          <li><b>The result</b>[One sentence: the system, product or service.]</li>
+          <li><b>The return</b>[One sentence: profit, benefit to society, or new knowledge, and how you'd measure it.]</li>
+        </ul>
+      </div>
+      <figure class="video placeholder">
+        <div><strong>Pitch video</strong><small>About two minutes: the opportunity, the planned result, and the return on investment.</small></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ how -->
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How I work</p>
+      <h2>Why this is my work, not a tool's output</h2>
+      <p class="lede">
+        I use AI assistants the way I'd use a senior engineer sitting next to me. They're
+        good for a second opinion and for typing speed. I don't treat their code as finished
+        until I can explain it, and every project was tested on whether I could.
+      </p>
+
+      <ol class="loop">
+        <li><b>Design brief</b>Purpose, data structures and failure modes, written in plain language before any code exists.</li>
+        <li><b>Implement</b>Small functions named for what they do. Readable code over clever code.</li>
+        <li><b>Walk through</b>The whole component in pseudocode, including how the pieces call each other.</li>
+        <li><b>Explain it back</b>I explain the component myself and get quizzed on the lines most likely to hide a bug.</li>
+        <li><b>Write it down</b>One design note per component, kept in sync with the code.</li>
+      </ol>
+
+      <div class="rules">
+        <div class="rule">
+          <b>Repaired without AI</b>
+          <p>In the course's mutation challenges, bugs were planted in my own code weeks after I'd
+            submitted it. I found and fixed them under exam conditions, with no AI tools allowed.</p>
+        </div>
+        <div class="rule">
+          <b>No libraries to hide behind</b>
+          <p>The heap, the integrators, the quaternions, the Jacobian and the linear solver
+            are all written from the math up. If I didn't understand a piece, it didn't work.</p>
+        </div>
+        <div class="rule">
+          <b>Tested from the outside</b>
+          <p>Every system is graded only through its network interface, the same way a real
+            robot's client would use it. Passing the tests means the system behaves correctly
+            as a whole.</p>
+        </div>
+      </div>
+
+      <h3>One architecture, four projects</h3>
+      <p>
+        Everything on this page runs on the same small middleware I wrote in Project 1. It is a
+        ROS-style publish/subscribe bus behind a TCP/JSON gateway. Each project adds nodes to it,
+        and the robots, the grader and my own visualizers all talk to it the same way.
+      </p>
+      <div class="arch" aria-label="Architecture diagram">
+        <div class="box"><b>Clients</b><span>grader, visualizer, MBot bridge, RX200 driver</span></div>
+        <div class="arrow">→</div>
+        <div class="box"><b>Gateway</b><span>127.0.0.1:9095<br>newline JSON over TCP</span></div>
+        <div class="arrow">→</div>
+        <div class="nodes">
+          <div class="box"><b>P1</b> <span>heap · map · A* planner</span></div>
+          <div class="box"><b>P2</b> <span>arm dynamics · integrators · PID · IK</span></div>
+          <div class="box"><b>P3</b> <span>param server · robot_state_publisher · world poses</span></div>
+          <div class="box"><b>P4</b> <span>Jacobian · IK step · IK solve</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ P1 -->
+  <section id="p1">
+    <div class="wrap">
+      <p class="eyebrow">Project 1</p>
+      <h2>Path planning with A*</h2>
+      <div class="tags">
+        <span class="tag">A* search</span><span class="tag">binary heap from scratch</span>
+        <span class="tag">occupancy grids</span><span class="tag">pub/sub middleware</span>
+        <span class="tag hw">runs on MBot Omni</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p>
+            A robot that can't plan a route can't do anything useful. Project 1 is the foundation:
+            a navigation planner that takes an occupancy-grid map, a start and a goal, and returns
+            the shortest collision-free route through the grid. It runs as a service on the
+            middleware every later project reuses.
+          </p>
+          <ul class="built">
+            <li><b>The middleware.</b> A multi-client TCP gateway and topic/service bus that speaks a
+              rosbridge-style JSON protocol. It's what the later projects and both real robots talk to.</li>
+            <li><b>A binary heap, by hand.</b> Heapify and heap-sort with no library priority queues,
+              exposed as services.</li>
+            <li><b>The A* planner.</b> 4-connected, Manhattan heuristic, optimal by construction.
+              It reads <code>/map</code>, answers <code>/plan_path</code>, and publishes <code>/path</code>.</li>
+            <li><b>On the MBot Omni.</b> A bridge client pulls the robot's SLAM map and pose over
+              its websocket, plans with my A*, and sends the path back for the robot to drive.</li>
+          </ul>
+          <div class="insight">
+            <span class="label">What I learned</span>
+            <p>
+              The heuristic and the step cost have to be in the same units. If <i>g</i> counts in
+              metres and <i>h</i> counts in cells, <i>h</i> can overestimate and the guarantee of a
+              shortest path is gone without any visible error. I count both in moves and convert to
+              metres only once, on the way out.
+            </p>
+          </div>
+        </div>
+        <figure class="video placeholder">
+          <span class="video-badge">Real robot</span>
+          <div><strong>MBot Omni navigating with my planner</strong><small>The SLAM map and pose come in over the MBot Bridge, my A* plans the route, and the robot drives it.</small></div>
+        </figure>
+      </div>
+
+      <div class="figs two full">
+        <figure class="fig">
+          <img src="assets/figures/p1-astar-warehouse.svg" alt="A* path weaving from one warehouse aisle, through a cross-aisle, into another" loading="lazy">
+          <figcaption><b>A warehouse, 40 × 26 cells.</b> The shelving rows run wall to wall except for one
+            cross-aisle. My planner finds the 47-move route from the green start to the orange goal through it.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/figures/p1-astar-student-map.svg" alt="A* path across the map I built for Project 1" loading="lazy">
+          <figcaption><b>The map I designed for the project.</b> It has two walls and a gap.
+            The planner's route is 20 moves, the minimum. Both figures are generated by calling my
+            running planner over its network interface.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ P2 -->
+  <section id="p2">
+    <div class="wrap">
+      <p class="eyebrow">Project 2</p>
+      <h2>Pendularm: dynamics, simulation and control</h2>
+      <div class="tags">
+        <span class="tag">Lagrangian dynamics</span><span class="tag">Euler · midpoint · Verlet · RK4</span>
+        <span class="tag">PID control</span><span class="tag">closed-form IK</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p>
+            Before you trust a controller on hardware, you need a simulator you can trust. Project 2
+            is a physics simulator for a planar 2- or 3-link arm, built from the equations of motion
+            up, with a PID servo that drives it to a target.
+          </p>
+          <ul class="built">
+            <li><b>Equations of motion.</b> I derived the mass matrix, Coriolis and gravity terms from
+              each link's centre-of-mass Jacobian, then solve for joint accelerations every step.</li>
+            <li><b>Four integrators.</b> Euler, midpoint, velocity Verlet and RK4, written from the
+              formulas. The live simulation is stepped by these same functions.</li>
+            <li><b>A PID servo.</b> Per-joint control with anti-windup on the integral term. I tuned
+              the default gains against my own dynamics, so the arm holds a target against gravity.</li>
+            <li><b>Inverse kinematics.</b> Closed-form solutions for two and three links that pick a
+              reachable orientation when you don't specify one.</li>
+          </ul>
+          <div class="insight">
+            <span class="label">What I learned</span>
+            <p>
+              The choice of integrator decides whether the simulation is honest. In the chart, the
+              same pendulum starts with 11 J of energy. Under Euler it gains another 17 J from nowhere
+              in 12 seconds, while RK4 never drifts by more than 0.015 J. A controller tuned against the Euler version would be tuned
+              against made-up physics.
+            </p>
+          </div>
+        </div>
+        <figure class="fig">
+          <img src="assets/figures/p2-tip-trace.svg" alt="Chaotic looping trace of a double pendulum's tip" loading="lazy">
+          <figcaption><b>Twelve seconds of a free double pendulum.</b> The blue line is the end
+            effector's path, simulated with my dynamics and my RK4 step, starting from the pose
+            drawn in black.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="fig full">
+        <img src="assets/figures/p2-energy-drift.svg" alt="Line chart: Euler gains about 17 J of energy over 12 s; midpoint, Verlet and RK4 stay near zero" loading="lazy">
+        <figcaption><b>Energy gained by a frictionless double pendulum, per integrator</b> (dt = 10 ms,
+          generated with my Project 2 code). A frictionless pendulum should conserve energy exactly, so any
+          drift is numerical error. Euler's first-order error accumulates quickly. RK4 never drifts by more than 0.015 J.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ P3 -->
+  <section id="p3">
+    <div class="wrap">
+      <p class="eyebrow">Project 3</p>
+      <h2>Forward kinematics on a real arm</h2>
+      <div class="tags">
+        <span class="tag">URDF</span><span class="tag">unit quaternions</span>
+        <span class="tag">transform trees</span><span class="tag">FSM choreography</span>
+        <span class="tag hw">runs on Trossen RX200</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p>
+            Every manipulator task starts with one question: given the joint angles, where is every
+            part of the robot? Project 3 answers it for any robot described in URDF, from a
+            hand-written test arm to a Fetch mobile manipulator, and keeps the answer updated live.
+          </p>
+          <ul class="built">
+            <li><b>A parameter server and URDF reader.</b> Any robot can be loaded at runtime. I
+              validate the description and reject an invalid one without losing the robot that's
+              already loaded.</li>
+            <li><b>robot_state_publisher.</b> It turns joint angles into each joint's transform,
+              origin then motion, for revolute, continuous, prismatic and fixed joints.</li>
+            <li><b>World poses.</b> It composes the tree from root to leaves into every link's pose
+              in the world, published ten times a second.</li>
+            <li><b>On the RX200.</b> A finite-state machine plays a choreography. The real arm's
+              measured joint angles feed back into my FK, so each state holds until the arm has
+              actually arrived.</li>
+          </ul>
+          <div class="insight">
+            <span class="label">What I learned</span>
+            <p>
+              Rotation order is where FK breaks. A joint's transform is its fixed origin
+              <i>then</i> its motion, and URDF's roll-pitch-yaw means yaw is applied outermost. I used
+              unit quaternions instead of Denavit–Hartenberg parameters, so composing two rotations is
+              one multiplication, and renormalizing keeps rounding error from building up along a long chain.
+            </p>
+          </div>
+        </div>
+        <figure class="video placeholder">
+          <span class="video-badge">Real robot</span>
+          <div><strong>RX200 performing a choreography</strong><small>My FSM and FK running the real arm, next to my viewer drawing the same pose from <code>/xform_world</code>.</small></div>
+        </figure>
+      </div>
+
+      <figure class="fig full">
+        <img src="assets/figures/p3-rx200-wave.svg" alt="Four stick-figure poses of the RX200 arm: home, raise, wave left, wave right" loading="lazy">
+        <figcaption><b>The RX200 in each state of its wave choreography</b>, drawn from the world poses my
+          Project 3 runtime published. Every dot is a link frame and the orange dot is the gripper.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ P4 -->
+  <section id="p4">
+    <div class="wrap">
+      <p class="eyebrow">Project 4</p>
+      <h2>Inverse kinematics</h2>
+      <div class="tags">
+        <span class="tag">manipulator Jacobian</span><span class="tag">Jacobian transpose</span>
+        <span class="tag">pseudoinverse</span><span class="tag">damped least squares</span>
+        <span class="tag hw">runs on Trossen RX200</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p>
+            FK tells you where the hand is. Inverse kinematics tells you how to get it where you
+            want it, and that's what any pick-and-place, assembly or assistive task actually needs.
+            Project 4 solves it iteratively for any chain of any URDF robot, for position alone or
+            for full position and orientation.
+          </p>
+          <ul class="built">
+            <li><b>The Jacobian.</b> It's built geometrically from each joint's world axis and the
+              end-effector position, for revolute and prismatic joints.</li>
+            <li><b>Three step rules.</b> Jacobian transpose, the pseudoinverse, and damped least
+              squares, with my own Gaussian elimination for the linear solve.</li>
+            <li><b>The full solve.</b> It iterates to a tolerance, clamps to joint limits every step,
+              and can include orientation error as a rotation vector.</li>
+            <li><b>On the RX200.</b> I give the arm a point in space, my IK finds the joint angles, and
+              the arm moves its gripper there.</li>
+          </ul>
+          <div class="insight">
+            <span class="label">What I learned</span>
+            <p>
+              The pseudoinverse converges in under 20 steps while the transpose is still 2.5 cm off
+              after 60. But the plain pseudoinverse becomes unstable near a singularity, which is why
+              damping matters on a real robot. Damped least squares gives up almost nothing in speed,
+              and it keeps the step size bounded when the arm is near full extension.
+            </p>
+          </div>
+        </div>
+        <figure class="video placeholder">
+          <span class="video-badge">Real robot</span>
+          <div><strong>RX200 reaching targets with my IK</strong><small>Target points in, joint angles out, and the arm moves to them.</small></div>
+        </figure>
+      </div>
+
+      <figure class="fig full">
+        <img src="assets/figures/p4-ik-convergence.svg" alt="Log-scale line chart of IK position error per iteration for three step rules" loading="lazy">
+        <figcaption><b>Position error per iteration, reaching the RX200's gripper to one target</b> from its
+          home pose (log scale; the floor is 1 µm). Every point is a call to my running <code>/ik/solve_robot</code>
+          service.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Askari Husaini · University of Michigan · EECS 367 Autonomous Robotics, Fall 2026.
+    The figures on this page were generated by running my project code. See <code>tools/make_figures.py</code> in this site's repository.
+  </div>
+</footer>
+
+</body>
+</html>

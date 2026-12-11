@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 392" width="464" height="392" role="img" aria-label="A* path on my Project 1 map">
+<title>A* path on my Project 1 map</title>
+<rect width="464" height="392" fill="#ffffff"/>
+<rect x="16" y="16" width="432" height="360" fill="#f6f6f7"/>
+<rect x="233" y="341" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="305" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="125" y="269" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="269" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="125" y="233" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="233" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="125" y="197" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="197" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="125" y="161" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="161" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="125" width="34" height="34" rx="2" fill="#3a3a40"/>
+<rect x="233" y="89" width="34" height="34" rx="2" fill="#3a3a40"/>
+<polyline points="34.0,358.0 70.0,358.0 106.0,358.0 142.0,358.0 178.0,358.0 214.0,358.0 214.0,322.0 214.0,286.0 214.0,250.0 214.0,214.0 214.0,178.0 214.0,142.0 214.0,106.0 214.0,70.0 250.0,70.0 286.0,70.0 322.0,70.0 358.0,70.0 394.0,70.0 430.0,70.0 430.0,34.0" fill="none" stroke="#257de0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="34.0" cy="358.0" r="12" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="430.0" cy="34.0" r="12" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</svg>

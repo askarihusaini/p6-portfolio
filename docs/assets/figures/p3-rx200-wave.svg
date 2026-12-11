@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 250" width="870" height="250" role="img" aria-label="RX200 world link poses from my forward kinematics, one per wave state">
+<title>RX200 world link poses from my forward kinematics, one per wave state</title>
+<rect width="870" height="250" fill="#ffffff"/>
+<rect x="0" y="0" width="210" height="250" rx="12" fill="#f6f6f7"/>
+<line x1="24.0" y1="205.0" x2="186.0" y2="205.0" stroke="#cfcfd4" stroke-width="2"/>
+<polyline points="105.0,205.0 105.0,185.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="105.0,185.2 105.0,173.5" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="105.0,173.5 119.5,119.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="119.5,119.6 167.5,131.8" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="167.5,131.8 183.1,139.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="183.1,139.7 193.5,144.9" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="193.5,144.9 194.8,145.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="193.5,144.9 193.5,144.9" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="193.5,144.9 199.0,147.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="199.0,147.7 199.0,147.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="199.0,147.7 199.0,147.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="199.0,147.7 205.6,151.0" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="105.0" cy="205.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="105.0" cy="185.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="105.0" cy="173.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="119.5" cy="119.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="167.5" cy="131.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="183.1" cy="139.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="193.5" cy="144.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="194.8" cy="145.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="193.5" cy="144.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="199.0" cy="147.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="199.0" cy="147.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="199.0" cy="147.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="205.6" cy="151.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="205.6" cy="151.0" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="16.0" y="28.0" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="600">home</text>
+<rect x="220" y="0" width="210" height="250" rx="12" fill="#f6f6f7"/>
+<line x1="244.0" y1="205.0" x2="406.0" y2="205.0" stroke="#cfcfd4" stroke-width="2"/>
+<polyline points="325.0,205.0 325.0,185.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="325.0,185.2 325.0,173.5" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="325.0,173.5 322.3,110.4" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="322.3,110.4 354.1,77.3" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="354.1,77.3 369.8,84.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="369.8,84.2 380.2,88.8" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="380.2,88.8 381.5,89.4" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="380.2,88.8 380.2,88.8" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="380.2,88.8 385.7,91.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="385.7,91.2 385.7,91.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="385.7,91.2 385.7,91.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="385.7,91.2 392.4,94.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="325.0" cy="205.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="325.0" cy="185.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="325.0" cy="173.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="322.3" cy="110.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="354.1" cy="77.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="369.8" cy="84.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="380.2" cy="88.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="381.5" cy="89.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="380.2" cy="88.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="385.7" cy="91.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="385.7" cy="91.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="385.7" cy="91.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="392.4" cy="94.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="392.4" cy="94.2" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="236.0" y="28.0" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="600">raise</text>
+<rect x="440" y="0" width="210" height="250" rx="12" fill="#f6f6f7"/>
+<line x1="464.0" y1="205.0" x2="626.0" y2="205.0" stroke="#cfcfd4" stroke-width="2"/>
+<polyline points="545.0,205.0 545.0,185.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="545.0,185.2 545.0,173.5" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="545.0,173.5 543.1,110.1" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="543.1,110.1 553.5,60.3" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="553.5,60.3 564.1,65.9" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="564.1,65.9 571.1,69.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="571.1,69.6 572.0,70.1" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="571.1,69.6 571.1,69.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="571.1,69.6 574.9,71.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="574.9,71.6 574.9,71.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="574.9,71.6 574.9,71.6" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="574.9,71.6 579.4,74.0" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="545.0" cy="205.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="545.0" cy="185.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="545.0" cy="173.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="543.1" cy="110.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="553.5" cy="60.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="564.1" cy="65.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="571.1" cy="69.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="572.0" cy="70.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="571.1" cy="69.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="574.9" cy="71.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="574.9" cy="71.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="574.9" cy="71.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="579.4" cy="74.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="579.4" cy="74.0" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="456.0" y="28.0" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="600">wave left</text>
+<rect x="660" y="0" width="210" height="250" rx="12" fill="#f6f6f7"/>
+<line x1="684.0" y1="205.0" x2="846.0" y2="205.0" stroke="#cfcfd4" stroke-width="2"/>
+<polyline points="765.0,205.0 765.0,185.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="765.0,185.2 765.0,173.5" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="765.0,173.5 761.6,110.8" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="761.6,110.8 815.1,95.1" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="815.1,95.1 834.4,100.9" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="834.4,100.9 847.1,104.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="847.1,104.7 848.7,105.2" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="847.1,104.7 847.1,104.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="847.1,104.7 853.9,106.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="853.9,106.7 853.9,106.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="853.9,106.7 853.9,106.7" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="853.9,106.7 862.0,109.1" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="765.0" cy="205.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="765.0" cy="185.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="765.0" cy="173.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="761.6" cy="110.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="815.1" cy="95.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="834.4" cy="100.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="847.1" cy="104.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="848.7" cy="105.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="847.1" cy="104.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="853.9" cy="106.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="853.9" cy="106.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="853.9" cy="106.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="862.0" cy="109.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="862.0" cy="109.1" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="676.0" y="28.0" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="600">wave right</text>
+</svg>

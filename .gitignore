@@ -1,0 +1,5 @@
+# Course-provided starter material: kept locally, not published with the site.
+p6_starter/
+# Windows download markers
+*:Zone.Identifier
+__pycache__/
