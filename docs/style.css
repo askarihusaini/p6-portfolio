@@ -137,6 +137,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .pitch .lede { color: #c9c9d1; max-width: 64ch; }
 .pitch code { background: rgba(255, 255, 255, 0.1); color: inherit; }
 .pitch-steps { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pitch-video { margin-top: 40px; max-width: 960px; }
+.pitch-video .video { border: 1px solid #2a2d35; }
 .pitch-steps li { border: 1px solid #2a2d35; border-radius: 999px; padding: 6px 16px 6px 8px; font-size: 15px; color: #d8d8dc; }
 .pitch-steps span, .step-label span {
   display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;

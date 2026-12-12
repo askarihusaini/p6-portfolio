@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:04.700
+Hi, I'm Askari, and this is Lantern:
+
+2
+00:00:04.700 --> 00:00:09.100
+an AI teaching assistant that has read your entire course.
+
+3
+00:00:09.900 --> 00:00:15.900
+It's the night before a deadline, and the office-hours queue is forty people long.
+
+4
+00:00:15.900 --> 00:00:22.700
+And a lot of students can't come at all. They have jobs, families, or another class.
+
+5
+00:00:23.500 --> 00:00:29.100
+So they post on Piazza, often asking a question that's already been answered.
+
+6
+00:00:29.100 --> 00:00:33.500
+Staff answer it again, sometimes four times in one week.
+
+7
+00:00:34.300 --> 00:00:38.700
+General chatbots don't solve this. They don't know your course,
+
+8
+00:00:38.700 --> 00:00:42.700
+they can't tell you where an answer came from,
+
+9
+00:00:42.700 --> 00:00:45.900
+and they'll happily write your graded homework.
+
+10
+00:00:46.700 --> 00:00:52.700
+Meanwhile, the instructor only finds out where students got stuck when grading the exam.
+
+11
+00:00:53.500 --> 00:00:57.900
+Lantern lives inside Canvas. When an instructor turns it on,
+
+12
+00:00:57.900 --> 00:01:03.500
+it reads that course's slides, homework, practice exams, Piazza history, and lecture transcripts,
+
+13
+00:01:03.500 --> 00:01:05.300
+and nothing else.
+
+14
+00:01:06.100 --> 00:01:09.700
+Students can ask it anything, at any hour.
+
+15
+00:01:09.700 --> 00:01:16.900
+Every answer cites its source: a slide, a Piazza thread, or the exact minute of a lecture.
+
+16
+00:01:16.900 --> 00:01:23.700
+And on an open assignment, it gives hints, not code, because that's what the instructor set.
+
+17
+00:01:24.500 --> 00:01:28.900
+On Piazza, it spots duplicate questions and drafts a reply,
+
+18
+00:01:28.900 --> 00:01:33.300
+but nothing is posted until a staff member approves it.
+
+19
+00:01:34.100 --> 00:01:38.900
+Every week, staff get a digest of where students are stuck,
+
+20
+00:01:38.900 --> 00:01:44.900
+early enough to fix it in the next lecture. It shows counts, never names.
+
+21
+00:01:45.700 --> 00:01:49.700
+We'd measure the return from the very first term:
+
+22
+00:01:49.700 --> 00:01:57.300
+how fast students get answers, how often those answers are right, and how many staff hours it saves.
+
+23
+00:01:58.100 --> 00:02:04.500
+In a 400-student course, modest assumptions add up to about 140 staff hours a term,
+
+24
+00:02:04.500 --> 00:02:08.100
+spent on new questions instead of repeated ones.
+
+25
+00:02:08.900 --> 00:02:12.500
+And by comparing sections with and without Lantern,
+
+26
+00:02:12.500 --> 00:02:18.500
+we learn whether it actually helps students learn. We'd publish that result either way.
+
+27
+00:02:19.300 --> 00:02:25.700
+The university pays per enrolled student, so everyone in the class gets the same help.
+
+28
+00:02:25.700 --> 00:02:32.500
+We start with a three-course pilot, then a whole department, then any school that runs Canvas.
+
+29
+00:02:33.300 --> 00:02:38.100
+Help shouldn't depend on who can make it to office hours.
+
+30
+00:02:38.100 --> 00:02:42.100
+Lantern: a TA that has read the whole course.

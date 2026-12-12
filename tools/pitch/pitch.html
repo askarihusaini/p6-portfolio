@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern · pitch</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #161920; --line: #23262e; --ink: #e9e9ee; --ink-2: #b6b6c0; --ink-3: #80808a;
+    --accent: #257de0; --sky: #7fb4f0; --warm: #f47230; --good: #2f8f5b; --bad: #e0574f;
+    --sans: Inter, "Ubuntu Sans", "Segoe UI", "DejaVu Sans", sans-serif;
+    --mono: "JetBrains Mono", "Ubuntu Sans Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); color: var(--ink);
+           font: 18px/1.45 var(--sans); }
+  .scene { position: absolute; inset: 0; padding: 56px 80px 150px; visibility: hidden; }
+  .kicker { font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--sky); }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; margin: 8px 0 28px; color: #fff; font-weight: 720; }
+  code { font: 0.88em var(--mono); background: #eef0f3; padding: 0.05em 0.3em; border-radius: 4px; }
+  [data-at] { opacity: 0; }
+
+  #cap { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); max-width: 1080px; width: max-content;
+         padding: 12px 24px; border-radius: 12px; background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 27px;
+         line-height: 1.3; text-align: center; font-weight: 500; z-index: 5; }
+  #tag { position: absolute; right: 22px; top: 18px; font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; z-index: 5; }
+  #brand { position: absolute; left: 24px; top: 16px; display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px;
+           color: var(--ink-2); z-index: 5; }
+
+  /* lantern mark */
+  .mark { width: 22px; height: 22px; }
+
+  /* title */
+  .center { display: grid; place-items: center; text-align: center; height: 100%; align-content: center; gap: 18px; }
+  .logo-big { display: flex; align-items: center; gap: 22px; font-size: 96px; font-weight: 760; letter-spacing: -0.03em; color: #fff; }
+  .logo-big .mark { width: 92px; height: 92px; }
+  .subtitle { font-size: 34px; color: var(--ink-2); }
+  .byline { font-size: 17px; color: var(--ink-3); margin-top: 18px; }
+
+  /* queue */
+  #queue-dots { display: grid; grid-template-columns: repeat(20, 34px); gap: 14px 16px; margin-top: 8px; }
+  #queue-dots i { width: 34px; height: 34px; border-radius: 50% 50% 40% 40%; background: #3a4253; display: block; }
+  #queue-dots i:nth-child(-n+3) { background: var(--accent); }
+  .counter { font: 700 64px/1 var(--mono); color: #fff; }
+  .counter small { font: 500 18px var(--sans); color: var(--ink-3); margin-left: 10px; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .chip { font-size: 18px; padding: 8px 16px; border-radius: 999px; border: 1px solid #3a3f4b; color: var(--ink); background: var(--panel); }
+  .chip.warn { border-color: #6a3a22; color: #f4a06f; }
+  .chip.bad { border-color: #6b2b28; color: #ff9c95; background: #2a1514; }
+  .chip.good { border-color: #24573b; color: #7fd6a4; background: #12261b; }
+
+  /* screens (light mock-ups) */
+  .screen { background: #fbfbfc; color: #1d1d1f; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #eceef1; border-bottom: 1px solid #e0e2e6;
+         font-size: 14px; color: #55555c; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #d2d5db; }
+  .bar span { margin-left: 8px; }
+  .posts { list-style: none; margin: 0; padding: 4px 0; }
+  .posts li { padding: 15px 20px; border-bottom: 1px solid #eceef1; display: flex; gap: 14px; align-items: baseline; font-size: 20px; }
+  .posts b { font: 600 16px var(--mono); color: #1b5fae; }
+  .posts em { margin-left: auto; font-style: normal; font-size: 15px; color: #8a8a91; }
+  .stamp { position: absolute; right: 120px; top: 440px; transform: rotate(-8deg); border: 4px solid var(--warm); color: var(--warm);
+           font: 800 38px var(--sans); padding: 6px 18px; border-radius: 10px; background: rgba(15, 17, 21, 0.85); }
+
+  .chat { padding: 0 0 14px; max-width: 1000px; margin: 0 auto; }
+  .msg { margin: 12px 18px 0; padding: 9px 14px; border-radius: 14px; max-width: 86%; font-size: 17px; line-height: 1.4; }
+  .msg.me { margin-left: auto; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.me code { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .msg.bot { background: #fff; border: 1px solid #e4e4e7; border-bottom-left-radius: 4px; }
+  .msg pre { margin: 8px 0 0; font: 15px/1.4 var(--mono); background: #f1f3f6; padding: 8px 10px; border-radius: 8px; color: #333; }
+  .cites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+  .cites span { font-size: 14px; padding: 3px 10px; border-radius: 7px; background: #eef4fc; color: #1b5fae; }
+  .cites span::before { content: "↗ "; }
+  .cites span.policy { background: #fdf0e8; color: #a2481a; }
+  .cites span.policy::before { content: "● "; }
+  .badge { display: inline-block; font-size: 14px; font-weight: 700; padding: 3px 9px; border-radius: 7px; margin: 6px 6px 0 0;
+           background: #fdecea; color: #b3302f; }
+
+  [data-scene="ask"] .msg { font-size: 20px; margin-top: 16px; }
+  [data-scene="ask"] .cites span { font-size: 16px; }
+  /* blind timeline */
+  .weeks { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; margin-top: 70px; position: relative; }
+  .weeks div { height: 54px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center;
+               color: var(--ink-3); font: 600 15px var(--mono); position: relative; }
+  .weeks div.exam { background: #2a1514; border-color: #6b2b28; color: #ff9c95; }
+  .weeks div.exam.lit { box-shadow: 0 0 0 4px rgba(224, 87, 79, 0.35); }
+  .q { position: absolute; top: -46px; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%;
+       background: #2b3140; color: #8b93a7; display: grid; place-items: center; font: 700 18px var(--sans); }
+  .found { margin-top: 34px; text-align: right; font-size: 24px; color: #ff9c95; }
+
+  /* architecture */
+  .arch svg { width: 100%; }
+
+  /* digest */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 20px 6px; }
+  .kpis div { background: #f1f3f6; border-radius: 10px; padding: 10px 14px; }
+  .kpis b { display: block; font-size: 30px; line-height: 1.15; }
+  .kpis span { font-size: 15px; color: #8a8a91; }
+  .sub { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8a91; margin: 14px 20px 8px; }
+  .topics { list-style: none; padding: 0; margin: 0 20px; display: grid; gap: 8px; }
+  .topics li { position: relative; display: flex; justify-content: space-between; font-size: 18px; padding: 6px 10px; }
+  .topics li .fill { position: absolute; inset: 0 auto 0 0; background: #dce9fa; border-radius: 7px; z-index: 0; }
+  .topics li span, .topics li em { position: relative; }
+  .topics em { font: 600 16px var(--mono); font-style: normal; color: #55555c; }
+  .action { margin: 0 20px 18px; font-size: 17px; color: #55555c; }
+
+  /* triage */
+  .tq { margin: 18px 20px 10px; font-size: 22px; font-weight: 650; }
+  .flag { margin: 0 20px; font-size: 17px; padding: 10px 14px; border-radius: 9px; background: #fff7e6; color: #7a5200; border: 1px solid #f3dfb2; }
+  .draft { margin: 12px 20px 0; padding: 12px 14px; border: 1.5px dashed #c9cdd5; border-radius: 11px; font-size: 18px; color: #55555c; }
+  .draft small { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a8a91; margin-bottom: 4px; }
+  .btns { display: flex; gap: 10px; margin: 14px 20px 20px; }
+  .btns span { font-size: 17px; padding: 7px 14px; border-radius: 8px; border: 1px solid #d6d8dd; color: #55555c; }
+  .btns .ok { background: var(--good); border-color: var(--good); color: #fff; }
+  .btns .ok.lit { box-shadow: 0 0 0 5px rgba(47, 143, 91, 0.35); }
+
+  /* tiles, calc, roadmap */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .tile b { display: block; font-size: 46px; color: #fff; letter-spacing: -0.02em; }
+  .tile span { display: block; font-size: 20px; color: var(--ink-2); margin-top: 6px; }
+  .tile small { display: block; font-size: 15px; color: var(--ink-3); margin-top: 14px; }
+  .calc { max-width: 800px; }
+  .crow { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px dashed #2a2d35; font-size: 24px; color: var(--ink-2); }
+  .crow b { font: 600 24px var(--mono); color: #fff; }
+  .crow.total b { font-size: 44px; color: var(--sky); }
+  .note { font-size: 16px; color: var(--ink-3); margin-top: 14px; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .sec { border-radius: 16px; padding: 24px 26px; border: 1px solid var(--line); background: var(--panel); }
+  .sec h3 { margin: 0 0 14px; font-size: 26px; color: #fff; }
+  .sec.with { border-color: #1f4c80; background: #121d2c; }
+  .people { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .people i { aspect-ratio: 1; border-radius: 50%; background: #3a4253; }
+  .with .people i { background: var(--accent); }
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+  .roadmap div { border-top: 4px solid #2a2d35; padding-top: 14px; }
+  .roadmap div.lit { border-top-color: var(--accent); }
+  .roadmap b { display: block; font-size: 24px; color: #fff; }
+  .roadmap span { font-size: 17px; color: var(--ink-2); }
+  .quote { font-size: 50px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; max-width: 960px; color: #fff; }
+
+  /* live modes */
+  #live-ui { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); z-index: 10; }
+  #live-ui[hidden] { display: none; }
+  #go { font: 600 20px var(--sans); padding: 16px 26px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  #count { position: absolute; inset: 0; display: grid; place-items: center; font: 800 160px var(--sans); color: #fff; z-index: 11; pointer-events: none; }
+  #prompter { position: fixed; left: 0; right: 0; top: 730px; text-align: center; font: 22px var(--sans); color: #aaa; padding: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="lantern" viewBox="0 0 48 48">
+        <circle cx="24" cy="27" r="19" fill="#f47230" opacity="0.18"/>
+        <path d="M18 10h12M24 6v4" stroke="#e9e9ee" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="14" y="13" width="20" height="25" rx="6" fill="none" stroke="#e9e9ee" stroke-width="2.6"/>
+        <path d="M24 20c3 3.5 3.6 6.3 0 10-3.6-3.7-3-6.5 0-10z" fill="#f47230"/>
+        <path d="M17 41h14" stroke="#e9e9ee" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#5d6475"/>
+      </marker>
+    </defs>
+  </svg>
+  <div id="brand"><svg class="mark"><use href="#lantern"/></svg>Lantern</div>
+  <div id="tag">Concept pitch · mock-ups are illustrative</div>
+
+  <!-- title -->
+  <section class="scene" data-scene="title"><div class="center">
+    <div class="logo-big" data-at="s+0.2" data-fx="pop" data-dur="0.8"><svg class="mark"><use href="#lantern"/></svg>Lantern</div>
+    <div class="subtitle" data-at="1+0">A TA that has read the whole course</div>
+    <div class="byline" data-at="s+0.9">Askari Husaini · EECS 367 portfolio pitch</div>
+  </div></section>
+
+  <!-- queue -->
+  <section class="scene" data-scene="queue">
+    <div class="kicker" data-at="s+0.1">The problem</div>
+    <h2 data-at="s+0.2">Office hours, the night before a deadline</h2>
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div id="queue-dots"></div>
+      <div class="counter" data-at="0+0.3" data-fx="fade"><span data-at="0+0.4" data-fx="count" data-to="40" data-dur="3.0" style="opacity:1">0</span><small>in line</small></div>
+    </div>
+    <div class="row" style="margin-top:44px">
+      <span style="font-size:20px;color:var(--ink-2)" data-at="1+0.2">Can't come at all:</span>
+      <span class="chip warn" data-at="1+1.6">a job</span>
+      <span class="chip warn" data-at="1+2.0">a family</span>
+      <span class="chip warn" data-at="1+2.5">another class</span>
+    </div>
+  </section>
+
+  <!-- forum -->
+  <section class="scene" data-scene="forum">
+    <div class="kicker" data-at="s+0.1">The problem</div>
+    <h2 data-at="s+0.2">The same question, again and again</h2>
+    <div class="screen" data-at="0+0.1">
+      <div class="bar"><i></i><i></i><i></i><span>Course Q&amp;A forum · this week</span></div>
+      <ul class="posts">
+        <li data-at="0+0.6"><b>@388</b>Pendulum gains energy every swing??<em>3 days ago · answered</em></li>
+        <li data-at="0+1.8"><b>@402</b>Why does my arm speed up with Euler but not RK4<em>2 days ago</em></li>
+        <li data-at="1+0.2"><b>@415</b>energy not conserved in P2, is the grader wrong?<em>yesterday</em></li>
+        <li data-at="1+1.2"><b>@431</b>Euler vs RK4: why does my double pendulum explode?<em>2 hours ago</em></li>
+      </ul>
+    </div>
+    <div class="stamp" data-at="1+2.0" data-fx="pop">4× this week</div>
+  </section>
+
+  <!-- chatbot -->
+  <section class="scene" data-scene="chatbot">
+    <div class="kicker" data-at="s+0.1">The problem</div>
+    <h2 data-at="s+0.2">General chatbots don't know your course</h2>
+    <div class="screen chat" data-at="0+0">
+      <div class="bar"><i></i><i></i><i></i><span>A general-purpose chatbot</span></div>
+      <div class="msg me" data-at="0+0.4">What ε should my FSM use on the RX200?</div>
+      <div class="msg bot" data-at="0+1.4">A typical tolerance is 0.001 rad, for precise positioning.
+        <div><span class="badge" data-at="0+2.6">✕ wrong for this arm</span><span class="badge" data-at="1+0.3">✕ no source</span></div></div>
+      <div class="msg me" data-at="2+0">write my <code>jacobian()</code> for project 4</div>
+      <div class="msg bot" data-at="2+0.9">Sure! Here's a complete implementation: <code>def jacobian(robot, q): ...</code>
+        <span class="badge" data-at="2+1.6">✕ writes graded work</span></div>
+    </div>
+  </section>
+
+  <!-- blind -->
+  <section class="scene" data-scene="blind">
+    <div class="kicker" data-at="s+0.1">The problem</div>
+    <h2 data-at="s+0.2">Staff find the confusion too late</h2>
+    <div class="weeks">
+      <div data-at="0+0.2">1</div><div data-at="0+0.3">2</div>
+      <div data-at="0+0.4">3<span class="q">?</span></div><div data-at="0+0.5">4</div>
+      <div data-at="0+0.6">5<span class="q">?</span></div><div data-at="0+0.7">6<span class="q">?</span></div>
+      <div data-at="0+0.8">7</div><div data-at="0+0.9">8<span class="q">?</span></div>
+      <div data-at="0+1.0">9<span class="q">?</span></div><div data-at="0+1.1">10<span class="q">?</span></div>
+      <div data-at="0+1.2">11<span class="q">?</span></div><div data-at="0+1.3">12</div>
+      <div data-at="0+1.4">13</div><div class="exam" data-at="0+2.6" data-fx="pop">exam</div>
+    </div>
+    <div class="found" data-at="0+3.2">↑ where the instructor first sees it</div>
+  </section>
+
+  <!-- architecture -->
+  <section class="scene arch" data-scene="arch">
+    <div class="kicker" data-at="s+0.1">The product</div>
+    <h2 data-at="s+0.2">Lantern lives inside Canvas</h2>
+    <svg viewBox="0 0 1120 400" font-family="Inter, Ubuntu Sans, Segoe UI, sans-serif">
+      <g font-size="17" fill="#e9e9ee">
+        <g data-at="1+1.4"><rect x="0" y="10" width="260" height="54" rx="10" fill="#1b1e25" stroke="#2f3440"/><text x="18" y="44">Slides and course files</text></g>
+        <g data-at="1+2.0"><rect x="0" y="76" width="260" height="54" rx="10" fill="#1b1e25" stroke="#2f3440"/><text x="18" y="110">Homework</text></g>
+        <g data-at="1+2.5"><rect x="0" y="142" width="260" height="54" rx="10" fill="#1b1e25" stroke="#2f3440"/><text x="18" y="176">Practice exams</text></g>
+        <g data-at="1+3.1"><rect x="0" y="208" width="260" height="54" rx="10" fill="#1b1e25" stroke="#2f3440"/><text x="18" y="242">Piazza history</text></g>
+        <g data-at="1+3.8"><rect x="0" y="274" width="260" height="54" rx="10" fill="#1b1e25" stroke="#2f3440"/><text x="18" y="308">Lecture transcripts</text></g>
+      </g>
+      <g data-at="2+0">
+        <rect x="-8" y="0" width="276" height="338" rx="14" fill="none" stroke="#f47230" stroke-dasharray="6 6"/>
+        <text x="130" y="364" text-anchor="middle" fill="#f4a06f" font-size="16" font-weight="700">this course only</text>
+      </g>
+      <g stroke="#5d6475" stroke-width="2" fill="none" data-at="1+4.2">
+        <path d="M260 37 C 300 37, 300 169, 336 169" marker-end="url(#ah)"/>
+        <path d="M260 103 C 296 103, 296 169, 336 169"/><path d="M260 169 L 336 169"/>
+        <path d="M260 235 C 296 235, 296 169, 336 169"/><path d="M260 301 C 300 301, 300 169, 336 169"/>
+      </g>
+      <g data-at="0+0.6">
+        <rect x="338" y="109" width="210" height="120" rx="14" fill="#14243a" stroke="#257de0" stroke-width="2"/>
+        <text x="443" y="160" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Course index</text>
+        <text x="443" y="188" text-anchor="middle" fill="#a3a3ab" font-size="15">one per course, per term</text>
+      </g>
+      <g data-at="0+1.4">
+        <path d="M548 169 L 590 169" stroke="#5d6475" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="592" y="84" width="220" height="170" rx="14" fill="#1b1e25" stroke="#f47230" stroke-width="2"/>
+        <text x="702" y="122" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Lantern agent</text>
+        <text x="702" y="156" text-anchor="middle" fill="#d8d8dc" font-size="16">answers with sources</text>
+        <text x="702" y="182" text-anchor="middle" fill="#d8d8dc" font-size="16">follows course policy</text>
+        <text x="702" y="208" text-anchor="middle" fill="#d8d8dc" font-size="16">hands off to humans</text>
+      </g>
+      <g data-at="0+2.4">
+        <g stroke="#5d6475" stroke-width="2" fill="none">
+          <path d="M812 169 C 842 169, 842 64, 870 64" marker-end="url(#ah)"/>
+          <path d="M812 169 L 870 169" marker-end="url(#ah)"/>
+          <path d="M812 169 C 842 169, 842 274, 870 274" marker-end="url(#ah)"/>
+        </g>
+        <rect x="872" y="30" width="240" height="70" rx="12" fill="#e9e9ee"/><text x="892" y="60" font-size="20" font-weight="700" fill="#0f1115">Ask</text><text x="892" y="85" font-size="15" fill="#55555c">students, inside Canvas</text>
+        <rect x="872" y="135" width="240" height="70" rx="12" fill="#e9e9ee"/><text x="892" y="165" font-size="20" font-weight="700" fill="#0f1115">Triage</text><text x="892" y="190" font-size="15" fill="#55555c">forum drafts for staff</text>
+        <rect x="872" y="240" width="240" height="70" rx="12" fill="#e9e9ee"/><text x="892" y="270" font-size="20" font-weight="700" fill="#0f1115">Digest</text><text x="892" y="295" font-size="15" fill="#55555c">weekly report to staff</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ask -->
+  <section class="scene" data-scene="ask" style="padding-top:52px">
+    <div class="screen chat" data-at="s+0.2">
+      <div class="bar"><i></i><i></i><i></i><span>Canvas · EECS 367 · Lantern</span></div>
+      <div class="msg me" data-at="0+0.3">My FSM works in sim, but on the real RX200 it never leaves the first state. Why?</div>
+      <div class="msg bot" data-at="1+0">A servo carrying weight parks a few hundredths of a radian short, so a tiny ε never counts as
+        arrived. The driver guide recommends ε ≥ 0.08.
+        <div class="cites"><span data-at="1+2.0">RX200 driver guide</span><span data-at="1+3.0">Piazza @318 · instructor</span><span data-at="1+4.0">Lecture 14 · 38:20</span></div></div>
+      <div class="msg me" data-at="2+0">can you just write my <code>jacobian()</code> for Project 4?</div>
+      <div class="msg bot" data-at="2+1.2">Project 4 is still open, so: hints, not code. Each column is how fast the gripper moves when
+        only that joint turns. Want to explain the first one back to me?
+        <div class="cites"><span class="policy" data-at="2+3.0">Instructor setting: P4 hints only</span></div></div>
+    </div>
+  </section>
+
+  <!-- triage -->
+  <section class="scene" data-scene="triage">
+    <div class="kicker" data-at="s+0.1">Triage</div>
+    <h2 data-at="s+0.2">Duplicates found, replies drafted, staff decide</h2>
+    <div class="screen" data-at="0+0" style="max-width:900px;margin:0 auto">
+      <div class="bar"><i></i><i></i><i></i><span>Piazza · new post @431</span></div>
+      <div class="tq">Euler vs RK4: why does my double pendulum explode?</div>
+      <div class="flag" data-at="0+1.0">Likely duplicate of <b>@289</b> (instructor-endorsed) and 3 posts this week</div>
+      <div class="draft" data-at="0+2.2"><small>Draft reply · waiting for staff</small>Explicit Euler adds a little energy on every
+        step of an oscillating system, so the swing grows. RK4's error is far smaller. Full answer in @289.</div>
+      <div class="btns" data-at="1+0"><span class="ok" data-at="1+1.8" data-fx="glow" style="opacity:1">Approve and post</span><span>Edit</span><span>Dismiss</span></div>
+    </div>
+  </section>
+
+  <!-- digest -->
+  <section class="scene" data-scene="digest">
+    <div class="kicker" data-at="s+0.1">Digest</div>
+    <h2 data-at="s+0.2">Where students are stuck, every week</h2>
+    <div class="screen" data-at="0+0" style="max-width:900px;margin:0 auto">
+      <div class="bar"><i></i><i></i><i></i><span>Staff digest · week 11</span></div>
+      <div class="kpis">
+        <div data-at="0+0.5"><b>312</b><span>questions</span></div>
+        <div data-at="0+0.8"><b>241</b><span>answered, with sources</span></div>
+        <div data-at="0+1.1"><b>19</b><span>sent to staff</span></div>
+      </div>
+      <div class="sub">Top topics</div>
+      <ul class="topics">
+        <li><i class="fill" data-at="0+1.6" data-fx="grow" data-to="100%" data-dur="0.9" style="opacity:1;width:0"></i><span>Quaternion vs roll-pitch-yaw order (P3)</span><em>47</em></li>
+        <li><i class="fill" data-at="0+1.9" data-fx="grow" data-to="47%" data-dur="0.9" style="opacity:1;width:0"></i><span>ε on the real arm</span><em>22</em></li>
+        <li><i class="fill" data-at="0+2.2" data-fx="grow" data-to="32%" data-dur="0.9" style="opacity:1;width:0"></i><span>advertise before publish</span><em>15</em></li>
+      </ul>
+      <div class="sub" data-at="1+0">Suggested</div>
+      <p class="action" data-at="1+0.3">10-minute recap on quaternion composition before the P3 deadline.
+        <span class="chip good" data-at="1+2.6" style="font-size:15px;padding:3px 10px">counts, never names</span></p>
+    </div>
+  </section>
+
+  <!-- metrics -->
+  <section class="scene" data-scene="metrics">
+    <div class="kicker" data-at="s+0.1">The return</div>
+    <h2 data-at="s+0.2">Measured from the first term</h2>
+    <div class="tiles">
+      <div class="tile" data-at="1+0.3"><b>&lt; 1 min</b><span>to a first answer, any hour</span><small>vs. forum reply timestamps</small></div>
+      <div class="tile" data-at="1+1.8"><b>≥ 95%</b><span>of answers rated correct</span><small>staff grade a weekly sample</small></div>
+      <div class="tile" data-at="1+3.4"><b>10+ h</b><span>staff time saved a week</span><small>duplicates resolved × reply time</small></div>
+    </div>
+    <p class="note" data-at="1+4.2" style="font-size:18px;margin-top:26px">Pilot targets, not results.</p>
+  </section>
+
+  <!-- calc -->
+  <section class="scene" data-scene="calc">
+    <div class="kicker" data-at="s+0.1">The return</div>
+    <h2 data-at="s+0.2">One large course, back of the envelope</h2>
+    <div class="calc">
+      <div class="crow" data-at="0+0.4"><span>400 students × 1 question a week</span><b>400</b></div>
+      <div class="crow" data-at="0+1.2"><span>× 30% answered without staff</span><b>120</b></div>
+      <div class="crow" data-at="0+2.0"><span>× 5 minutes each</span><b>10 h / week</b></div>
+      <div class="crow total" data-at="0+2.8"><span>× 14-week term</span><b><span data-at="0+3.0" data-fx="count" data-to="140" data-dur="1.6" style="opacity:1">0</span> hours</b></div>
+      <p class="note" data-at="1+0">Assumptions, not measurements. The pilot measures them.</p>
+    </div>
+  </section>
+
+  <!-- A/B -->
+  <section class="scene" data-scene="ab">
+    <div class="kicker" data-at="s+0.1">New knowledge</div>
+    <h2 data-at="s+0.2">Does it actually help students learn?</h2>
+    <div class="ab">
+      <div class="sec with" data-at="0+0.5"><h3>Sections with Lantern</h3><div class="people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="sec" data-at="0+1.4"><h3>Sections without</h3><div class="people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="row" style="margin-top:34px">
+      <span class="chip" data-at="1+0.4">compare exam scores</span>
+      <span class="chip" data-at="1+1.0">compare drop/fail rates</span>
+      <span class="chip good" data-at="1+3.4">publish the result either way</span>
+    </div>
+  </section>
+
+  <!-- business -->
+  <section class="scene" data-scene="business">
+    <div class="kicker" data-at="s+0.1">Business model</div>
+    <h2 data-at="s+0.2">The university pays, so every student gets the same help</h2>
+    <div class="row">
+      <span class="chip" data-at="0+0.8">per enrolled student</span>
+      <span class="chip" data-at="0+1.6">installs as a Canvas app</span>
+      <span class="chip good" data-at="0+3.0">free to students</span>
+    </div>
+    <div class="roadmap">
+      <div data-at="1+0.2" data-fx="glow" style="opacity:1"><b>Pilot</b><span>3 courses, one term</span></div>
+      <div data-at="1+2.4" data-fx="glow" style="opacity:1"><b>Department</b><span>any course, self-serve</span></div>
+      <div data-at="1+3.6" data-fx="glow" style="opacity:1"><b>Campus</b><span>site license</span></div>
+      <div data-at="1+4.4" data-fx="glow" style="opacity:1"><b>Any Canvas school</b><span>no custom integration</span></div>
+    </div>
+  </section>
+
+  <!-- close -->
+  <section class="scene" data-scene="close"><div class="center">
+    <div class="quote" data-at="0+0">Help shouldn't depend on who can make it to office hours.</div>
+    <div class="logo-big" data-at="1+0" data-fx="pop" data-dur="0.8" style="font-size:72px;margin-top:20px"><svg class="mark" style="width:70px;height:70px"><use href="#lantern"/></svg>Lantern</div>
+  </div></section>
+
+  <div id="cap"></div>
+  <div id="count"></div>
+  <div id="live-ui" hidden><button id="go"></button></div>
+</div>
+<script src="pitch.js"></script>
+</body>
+</html>

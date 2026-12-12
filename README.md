@@ -47,3 +47,16 @@ README describes for the real arm. That sag is why the IK corners miss downward 
 
 For real footage, put compressed MP4s (H.264, 1080p or smaller, under ~50 MB each) in
 `docs/assets/video/` and point the matching `<video>` in `docs/index.html` at them.
+
+## Pitch video
+
+`tools/pitch/` renders the Lantern pitch as a captioned video from the same script it shows on
+screen. `PITCH_SCRIPT.md` has the lines with timecodes and the steps for recording a voice track that
+lines up with the video by itself (`pitch.html?record`).
+
+```bash
+node tools/pitch/render_pitch.js                        # docs/assets/video/pitch-captioned.mp4, PITCH_SCRIPT.md
+node tools/pitch/render_pitch.js --mux pitch-voice.webm # docs/assets/video/pitch.mp4 with the voice track
+```
+
+After muxing, point the pitch `<video>` in `docs/index.html` at `pitch.mp4`.
