@@ -1,0 +1,23 @@
+[project3] param_server ready: /param_server/set_param, /param_server/get_param
+[project3] robot_state_publisher ready: polling robot_description, publishing /tf
+[project3] robot_world_state_publisher ready: /tf + /global_pose -> /xform_world
+[project3] finite_state_machine ready: /fsm/update_logic to deploy a choreography
+[project3] gateway listening on 127.0.0.1:9095
+[finite_state_machine] deployed 9 states, starting in 'home'
+[finite_state_machine] home --to_raise--> raise
+[finite_state_machine] raise --to_look_left--> look_left
+[finite_state_machine] look_left --to_nod_left--> nod_left
+[finite_state_machine] nod_left --to_look_right--> look_right
+[finite_state_machine] look_right --to_nod_right--> nod_right
+[finite_state_machine] nod_right --to_twist--> twist
+[finite_state_machine] twist --to_untwist--> untwist
+[finite_state_machine] untwist --to_raise--> raise
+[finite_state_machine] raise --to_look_left--> look_left
+[finite_state_machine] look_left --to_nod_left--> nod_left
+[finite_state_machine] nod_left --to_look_right--> look_right
+[finite_state_machine] look_right --to_nod_right--> nod_right
+[finite_state_machine] nod_right --to_twist--> twist
+[finite_state_machine] twist --to_untwist--> untwist
+[finite_state_machine] untwist --to_raise--> raise
+[finite_state_machine] raise --go_home--> park
+[project3] signal 15 received, shutting down

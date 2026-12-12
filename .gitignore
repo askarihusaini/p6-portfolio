@@ -4,3 +4,4 @@ p6_starter/
 *:Zone.Identifier
 __pycache__/
 raw/
+node_modules/

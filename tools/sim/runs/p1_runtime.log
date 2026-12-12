@@ -1,0 +1,11 @@
+[project1] heap node ready: /heapify, /heap_sort
+[project1] map node ready: subscribed to /map
+[project1] planner ready: /plan_path, publishes /path
+[project1] gateway listening on 127.0.0.1:9095
+[project1] map received: Grid(130x100, resolution=0.05, origin=(-3.25, -2.5))
+[project1] planned 64 cells from (19, 16) to (20, 70)
+[project1] map received: Grid(130x100, resolution=0.05, origin=(-3.25, -2.5))
+[project1] planned 106 cells from (20, 69) to (113, 57)
+[project1] map received: Grid(130x100, resolution=0.05, origin=(-3.25, -2.5))
+[project1] planned 93 cells from (112, 58) to (65, 13)
+[project1] signal 15 received, shutting down

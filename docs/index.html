@@ -34,13 +34,14 @@
         Over four projects I wrote a complete robotics stack: a publish/subscribe middleware,
         an A* path planner, a rigid-body arm simulator, and forward and inverse kinematics.
         I wrote all of it in plain Python, with no ROS, no NumPy and no physics or kinematics
-        libraries. Then I ran it on two real robots.
+        libraries. Then I wrote the clients that connect it to two real robots, and ran them end to end
+        against simulated hardware.
       </p>
       <div class="stats">
         <div class="stat"><b>4</b><span>systems, each one built on the one before it</span></div>
         <div class="stat"><b>0</b><span>robotics, math or physics libraries used</span></div>
         <div class="stat"><b>1</b><span>middleware I wrote and reused across all four projects</span></div>
-        <div class="stat"><b>2</b><span>real robots: an MBot Omni and a Trossen RX200 arm</span></div>
+        <div class="stat"><b>2</b><span>robot platforms targeted: an MBot Omni and a Trossen RX200 arm</span></div>
       </div>
     </div>
   </header>
@@ -134,7 +135,7 @@
       <div class="tags">
         <span class="tag">A* search</span><span class="tag">binary heap from scratch</span>
         <span class="tag">occupancy grids</span><span class="tag">pub/sub middleware</span>
-        <span class="tag hw">runs on MBot Omni</span>
+        <span class="tag hw">MBot Omni client</span>
       </div>
 
       <div class="cols">
@@ -147,7 +148,7 @@
           </p>
           <ul class="built">
             <li><b>The middleware.</b> A multi-client TCP gateway and topic/service bus that speaks a
-              rosbridge-style JSON protocol. It's what the later projects and both real robots talk to.</li>
+              rosbridge-style JSON protocol. It's what the later projects and both robot clients talk to.</li>
             <li><b>A binary heap, by hand.</b> Heapify and heap-sort with no library priority queues,
               exposed as services.</li>
             <li><b>The A* planner.</b> 4-connected, Manhattan heuristic, optimal by construction.
@@ -165,9 +166,10 @@
             </p>
           </div>
         </div>
-        <figure class="video placeholder">
-          <span class="video-badge">Real robot</span>
-          <div><strong>MBot Omni navigating with my planner</strong><small>The SLAM map and pose come in over the MBot Bridge, my A* plans the route, and the robot drives it.</small></div>
+        <figure class="clip">
+          <div class="video"><video controls muted playsinline preload="none" poster="assets/video/p1-mbot-sim.jpg">
+            <source src="assets/video/p1-mbot-sim.mp4" type="video/mp4"></video></div>
+          <figcaption><b>Simulation, not robot footage.</b> My MBot client and A* planner drive a simulated MBot Omni to three goals. The simulator speaks the real MBot Bridge protocol, so the client code is unchanged. Grey dashes are A*'s cells, blue is the shortcut path it sends, and orange is where the robot drove.</figcaption>
         </figure>
       </div>
 
@@ -245,11 +247,11 @@
   <section id="p3">
     <div class="wrap">
       <p class="eyebrow">Project 3</p>
-      <h2>Forward kinematics on a real arm</h2>
+      <h2>Forward kinematics for a real arm</h2>
       <div class="tags">
         <span class="tag">URDF</span><span class="tag">unit quaternions</span>
         <span class="tag">transform trees</span><span class="tag">FSM choreography</span>
-        <span class="tag hw">runs on Trossen RX200</span>
+        <span class="tag hw">Trossen RX200 client</span>
       </div>
 
       <div class="cols">
@@ -267,8 +269,8 @@
               origin then motion, for revolute, continuous, prismatic and fixed joints.</li>
             <li><b>World poses.</b> It composes the tree from root to leaves into every link's pose
               in the world, published ten times a second.</li>
-            <li><b>On the RX200.</b> A finite-state machine plays a choreography. The real arm's
-              measured joint angles feed back into my FK, so each state holds until the arm has
+            <li><b>On the RX200.</b> A finite-state machine plays a choreography through the
+              course's RX200 driver. The arm's measured joint angles feed back into my FK, so each state holds until the arm has
               actually arrived.</li>
           </ul>
           <div class="insight">
@@ -281,9 +283,10 @@
             </p>
           </div>
         </div>
-        <figure class="video placeholder">
-          <span class="video-badge">Real robot</span>
-          <div><strong>RX200 performing a choreography</strong><small>My FSM and FK running the real arm, next to my viewer drawing the same pose from <code>/xform_world</code>.</small></div>
+        <figure class="clip">
+          <div class="video"><video controls muted playsinline preload="none" poster="assets/video/p3-rx200-sim.jpg">
+            <source src="assets/video/p3-rx200-sim.mp4" type="video/mp4"></video></div>
+          <figcaption><b>Simulation, not robot footage.</b> My FSM plays the survey choreography through the course's own RX200 driver. Only the servos underneath it are simulated. The blue ghost is the FSM's setpoint. Each state waits until the measured arm is within ε of it.</figcaption>
         </figure>
       </div>
 
@@ -303,7 +306,7 @@
       <div class="tags">
         <span class="tag">manipulator Jacobian</span><span class="tag">Jacobian transpose</span>
         <span class="tag">pseudoinverse</span><span class="tag">damped least squares</span>
-        <span class="tag hw">runs on Trossen RX200</span>
+        <span class="tag hw">Trossen RX200 client</span>
       </div>
 
       <div class="cols">
@@ -334,9 +337,10 @@
             </p>
           </div>
         </div>
-        <figure class="video placeholder">
-          <span class="video-badge">Real robot</span>
-          <div><strong>RX200 reaching targets with my IK</strong><small>Target points in, joint angles out, and the arm moves to them.</small></div>
+        <figure class="clip">
+          <div class="video"><video controls muted playsinline preload="none" poster="assets/video/p4-rx200-ik-sim.jpg">
+            <source src="assets/video/p4-rx200-ik-sim.mp4" type="video/mp4"></video></div>
+          <figcaption><b>Simulation, not robot footage.</b> My IK service solves each waypoint of a 10 cm square, and the course's RX200 driver moves simulated servos to the result. The corners miss by 4 to 8 mm, almost all of it downward, because the simulated servos sag under gravity the way the real ones do.</figcaption>
         </figure>
       </div>
 

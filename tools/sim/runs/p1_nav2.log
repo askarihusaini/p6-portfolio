@@ -1,0 +1,6 @@
+map 130x100 at 0.05 m/cell, origin (-3.25, -2.50); robot at (+2.40, +0.40, +90 deg)
+A*: 92 moves, 4.60 m, 2 ms
+sending 3 waypoints, 4.11 m
+saved a picture of the plan to /dev/null
+  at (+2.40, +0.40)  3.25 m to go     at (+2.31, +0.38)  3.17 m to go     at (+2.11, +0.34)  3.00 m to go     at (+1.91, +0.29)  2.83 m to go     at (+1.71, +0.25)  2.66 m to go     at (+1.50, +0.20)  2.50 m to go     at (+1.31, +0.16)  2.36 m to go     at (+1.11, +0.12)  2.22 m to go     at (+0.92, +0.07)  2.09 m to go     at (+0.72, +0.03)  1.97 m to go     at (+0.52, -0.02)  1.86 m to go     at (+0.33, -0.06)  1.77 m to go     at (+0.14, -0.12)  1.68 m to go     at (+0.04, -0.29)  1.52 m to go     at (+0.02, -0.48)  1.32 m to go     at (+0.02, -0.68)  1.12 m to go     at (+0.01, -0.89)  0.91 m to go     at (+0.01, -1.09)  0.71 m to go     at (+0.01, -1.29)  0.51 m to go     at (+0.00, -1.49)  0.31 m to go     at (+0.00, -1.69)  0.11 m to go   
+arrived, 11 cm from the goal

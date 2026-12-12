@@ -1,0 +1,24 @@
+host WSL2 (Ubuntu-24.04); port sim://rx200 at 1000000 baud
+  note: WSL2: `usbipd attach` does not survive a replug, a Windows reboot or `wsl --shutdown`. Re-attach the U2D2 after any of those.
+  note: WSL2: install usbutils (`sudo apt install usbutils`) to debug USB with lsusb.
+  note: WSL: the Project 3 runtime and this driver must run in the *same* WSL distro, because 127.0.0.1:9095 is not shared with Windows by default.
+joint           ID model          present  effective limit
+--------------------------------------------------------------------
+waist            1 sim-XL430      +0.0000  [-3.1416, +3.1416] rad
+shoulder         2 sim-XL430      -1.8000  [-1.8850, +1.9722] rad
+elbow            4 sim-XL430      +1.5500  [-1.8850, +1.6232] rad
+wrist_angle      5 sim-XL430      +0.8000  [-1.7453, +2.1468] rad
+wrist_rotate     6 sim-XL430      +0.0000  [-3.1416, +3.1416] rad
+gripper          7 sim-XL430      +0.0000  -
+  not commanded: gripper -- PWM/force mode; not position-controlled
+  torque will be enabled; slew limit 0.5 rad/s
+loaded rx200.urdf as robot_description version 1
+  nothing is publishing /joint_trajectory. Start your finite_state_machine
+  and give it a choreography, or deploy one with /fsm/update_logic. The arm's
+  measured pose is still going out on /joint_states.
+lifting clear of the holder: shoulder -1.7994 -> -1.3000 rad
+  clear: shoulder now -1.3468 rad
+following /joint_trajectory at 20 Hz; Ctrl-C to stop
+  closed loop: publishing the measured arm on /joint_states
+
+stopped. Holding torque is left as it was: a torque-off arm falls.

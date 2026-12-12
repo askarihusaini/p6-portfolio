@@ -1,0 +1,4 @@
+[project4] param_server ready: /param_server/set_param, /param_server/get_param
+[project4] ik ready: /ik/robot_jacobian, /ik/solve_robot_step
+[project4] gateway listening on 127.0.0.1:9096
+[project4] signal 15 received, shutting down

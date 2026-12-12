@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sim render</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --ink-2: #55555c; --ink-3: #8a8a91; --line: #e4e4e7;
+    --accent: #257de0; --warm: #f47230; --good: #2f8f5b;
+    --sans: "Ubuntu Sans", "DejaVu Sans", sans-serif;
+    --mono: "Ubuntu Sans Mono", "DejaVu Sans Mono", monospace;
+  }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #f3f4f6; }
+  #c { position: absolute; inset: 0; }
+  #hud { position: absolute; inset: 0; font: 15px/1.35 var(--sans); color: var(--ink); pointer-events: none; }
+  .card {
+    position: absolute; background: rgba(255, 255, 255, 0.9); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 16px; box-shadow: 0 6px 24px rgba(20, 20, 30, 0.07);
+  }
+  #title { left: 24px; top: 22px; max-width: 610px; }
+  .kicker { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 23px; margin: 3px 0 5px; letter-spacing: -0.01em; }
+  .pipe { font: 12.5px/1.45 var(--mono); color: var(--ink-2); }
+  .pipe b { color: var(--ink); font-weight: 600; }
+  #sim {
+    right: 24px; top: 22px; padding: 8px 14px; border: 1.5px solid var(--warm); color: #b4501a;
+    font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-align: right;
+  }
+  #sim small { display: block; font-weight: 500; letter-spacing: 0; color: var(--ink-2); font-size: 11.5px; margin-top: 1px; }
+  #live { left: 24px; bottom: 22px; min-width: 330px; font: 13.5px/1.5 var(--mono); }
+  #live .row { display: flex; justify-content: space-between; gap: 18px; }
+  #live .k { color: var(--ink-3); }
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; background: #e8f1fc; color: #1b5fae; font-weight: 700; }
+  .chip.ok { background: #e6f4ec; color: var(--good); }
+  .chip.wait { background: #fdf0e8; color: #b4501a; }
+  #clock { right: 24px; bottom: 22px; font: 13px var(--mono); color: var(--ink-2); padding: 7px 12px; }
+  .bar { position: relative; height: 6px; background: #eceef1; border-radius: 3px; margin: 3px 0 7px; }
+  .bar i { position: absolute; top: -2px; width: 3px; height: 10px; border-radius: 2px; }
+  .bar .m { background: var(--ink); }
+  .bar .g { background: var(--accent); opacity: 0.75; }
+  .states { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; max-width: 360px; }
+  .states span { font-size: 11.5px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-3); }
+  .states span.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #legend { position: absolute; font: 12.5px var(--sans); color: var(--ink-2); }
+  #legend div { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+  #legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
+  #minimap { right: 24px; top: 96px; padding: 8px; }
+  #spark { display: block; margin-top: 4px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="hud">
+  <div class="card" id="title"><div class="kicker" id="kicker"></div><h1 id="headline"></h1><div class="pipe" id="pipe"></div></div>
+  <div class="card" id="sim">SIMULATION<small>rendered from a logged run of my code · not robot footage</small></div>
+  <div class="card" id="live"></div>
+  <div class="card" id="clock"></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

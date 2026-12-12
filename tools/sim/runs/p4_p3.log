@@ -1,0 +1,6 @@
+[project3] param_server ready: /param_server/set_param, /param_server/get_param
+[project3] robot_state_publisher ready: polling robot_description, publishing /tf
+[project3] robot_world_state_publisher ready: /tf + /global_pose -> /xform_world
+[project3] finite_state_machine ready: /fsm/update_logic to deploy a choreography
+[project3] gateway listening on 127.0.0.1:9095
+[project3] signal 15 received, shutting down
