@@ -13,12 +13,12 @@
   <div class="nav-inner">
     <a class="brand" href="#top">Askari Husaini</a>
     <ul>
-      <li><a href="#pitch">Pitch</a></li>
       <li><a href="#how">How I work</a></li>
       <li><a href="#p1">Planning</a></li>
       <li><a href="#p2">Dynamics</a></li>
       <li><a href="#p3">Forward kinematics</a></li>
       <li><a href="#p4">Inverse kinematics</a></li>
+      <li><a href="#pitch">Pitch</a></li>
     </ul>
   </div>
 </nav>
@@ -45,28 +45,6 @@
       </div>
     </div>
   </header>
-
-  <!-- ================================================================ pitch -->
-  <section class="pitch" id="pitch">
-    <div class="wrap cols">
-      <div>
-        <p class="eyebrow">The pitch</p>
-        <h2>What I'd build with $20M</h2>
-        <p>
-          A two-minute pitch in the MHacks style. It covers the problem, the system I would
-          build, and how I'd measure whether it worked.
-        </p>
-        <ul class="pitch-points">
-          <li><b>The opportunity</b>[One sentence: the need or problem.]</li>
-          <li><b>The result</b>[One sentence: the system, product or service.]</li>
-          <li><b>The return</b>[One sentence: profit, benefit to society, or new knowledge, and how you'd measure it.]</li>
-        </ul>
-      </div>
-      <figure class="video placeholder">
-        <div><strong>Pitch video</strong><small>About two minutes: the opportunity, the planned result, and the return on investment.</small></div>
-      </figure>
-    </div>
-  </section>
 
   <!-- ================================================================ how -->
   <section id="how">
@@ -353,6 +331,273 @@
     </div>
   </section>
 
+
+  <!-- ================================================================ pitch -->
+  <section class="pitch" id="pitch">
+    <div class="wrap">
+      <p class="eyebrow">The pitch · MHacks style</p>
+      <h2>Lantern: a TA that has read the whole course</h2>
+      <p class="lede">
+        Every course already holds the answers to most of its students' questions. They're spread
+        across slides, homework specs, three years of Piazza threads and forty hours of lecture video.
+        Lantern is an AI teaching assistant that lives inside Canvas, has read all of it, cites where
+        each answer comes from, and hands the hard questions to the course staff.
+      </p>
+      <ol class="pitch-steps" aria-label="Pitch outline">
+        <li><span>01</span>The opportunity</li>
+        <li><span>02</span>The product</li>
+        <li><span>03</span>The return</li>
+      </ol>
+
+      <!-- ---------------------------------------------------- 01 opportunity -->
+      <div class="pitch-block">
+        <p class="step-label"><span>01</span>The opportunity</p>
+        <h3>Help is scarcest exactly when students need it</h3>
+        <div class="pitch-grid">
+          <div class="pain">
+            <b>Office hours don't scale</b>
+            <p>The queue is longest the night before a deadline. Students with jobs, families or a
+              class at the same time often can't come at all.</p>
+          </div>
+          <div class="pain">
+            <b>The same question, again and again</b>
+            <p>Staff answer the same question on Piazza every semester, often several times a week,
+              because the earlier answer is hard to find.</p>
+          </div>
+          <div class="pain">
+            <b>General chatbots don't know your course</b>
+            <p>They don't know this course's conventions or its rules on AI use. They will happily
+              write a graded assignment, and they can't say where an answer came from.</p>
+          </div>
+          <div class="pain">
+            <b>Staff find confusion too late</b>
+            <p>Most confusion never reaches the instructor, who first sees it in the exam scores,
+              when it's too late to reteach.</p>
+          </div>
+        </div>
+
+        <figure class="mock-fig">
+          <div class="screen forum">
+            <div class="screen-bar"><i></i><i></i><i></i><span>Course Q&amp;A forum · this week</span></div>
+            <ul class="posts">
+              <li><b>@388</b> Pendulum gains energy every swing?? <em>3 days ago · answered</em></li>
+              <li><b>@402</b> Why does my arm speed up with Euler but not RK4 <em>2 days ago · unanswered</em></li>
+              <li><b>@415</b> energy not conserved in P2, is the grader wrong? <em>yesterday · unanswered</em></li>
+              <li><b>@431</b> Euler vs RK4 — why does my double pendulum explode? <em>2 hours ago · unanswered</em></li>
+            </ul>
+          </div>
+          <figcaption><b>The same question, four times.</b> One explanation, already written by an
+            instructor, would have answered all four. <span class="illus">Mock-up · posts are illustrative</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- ---------------------------------------------------- 02 product -->
+      <div class="pitch-block">
+        <p class="step-label"><span>02</span>The product</p>
+        <h3>One course index, three ways to use it</h3>
+        <p>
+          When an instructor turns Lantern on for a Canvas course, it reads that course's own
+          material and nothing else. Students get answers grounded in it, the Piazza forum gets
+          draft replies for staff to approve, and the staff get a weekly report on where students
+          are stuck.
+        </p>
+
+        <figure class="arch-fig">
+          <svg viewBox="0 0 1000 400" role="img" aria-label="Diagram: five course sources feed a per-course index; the Lantern agent answers from it through three surfaces: Ask for students, Triage for the forum, and Digest for staff">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#5d6475"/>
+              </marker>
+            </defs>
+            <g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+              <text x="0" y="16" fill="#7fb4f0" font-size="12" font-weight="700" letter-spacing="1.5">COURSE SOURCES</text>
+              <g font-size="14" fill="#e9e9ee">
+                <rect x="0" y="32" width="230" height="46" rx="9" fill="#1b1e25" stroke="#2f3440"/><text x="16" y="60">Slides and course files</text>
+                <rect x="0" y="88" width="230" height="46" rx="9" fill="#1b1e25" stroke="#2f3440"/><text x="16" y="116">Assignments, practice exams</text>
+                <rect x="0" y="144" width="230" height="46" rx="9" fill="#1b1e25" stroke="#2f3440"/><text x="16" y="172">Piazza threads, past terms</text>
+                <rect x="0" y="200" width="230" height="46" rx="9" fill="#1b1e25" stroke="#2f3440"/><text x="16" y="228">Lecture transcripts</text>
+                <rect x="0" y="256" width="230" height="46" rx="9" fill="#1b1e25" stroke="#2f3440"/><text x="16" y="284">Syllabus, policies, FAQ</text>
+              </g>
+              <g stroke="#5d6475" stroke-width="1.6" fill="none">
+                <path d="M230 55 C 268 55, 268 167, 300 167" marker-end="url(#ah)"/>
+                <path d="M230 111 C 262 111, 262 167, 300 167"/>
+                <path d="M230 167 L 300 167"/>
+                <path d="M230 223 C 262 223, 262 167, 300 167"/>
+                <path d="M230 279 C 268 279, 268 167, 300 167"/>
+              </g>
+
+              <rect x="302" y="112" width="190" height="110" rx="12" fill="#14243a" stroke="#257de0" stroke-width="1.5"/>
+              <text x="397" y="148" text-anchor="middle" fill="#fff" font-size="16" font-weight="650">Course index</text>
+              <text x="397" y="172" text-anchor="middle" fill="#a3a3ab" font-size="12.5">one per course, per term</text>
+              <text x="397" y="191" text-anchor="middle" fill="#a3a3ab" font-size="12.5">Canvas permissions apply</text>
+              <path d="M492 167 L 528 167" stroke="#5d6475" stroke-width="1.6" marker-end="url(#ah)"/>
+
+              <rect x="530" y="62" width="230" height="210" rx="12" fill="#1b1e25" stroke="#f47230" stroke-width="1.5"/>
+              <text x="645" y="94" text-anchor="middle" fill="#fff" font-size="16" font-weight="650">Lantern agent</text>
+              <g font-size="13" fill="#d8d8dc">
+                <text x="550" y="126">1  find the relevant sources</text>
+                <text x="550" y="152">2  answer, citing each one</text>
+                <text x="550" y="178">3  check the course policy</text>
+                <text x="550" y="204">4  unsure or off-limits?</text>
+                <text x="568" y="222" fill="#a3a3ab">hand off to a human</text>
+              </g>
+              <text x="645" y="256" text-anchor="middle" fill="#a3a3ab" font-size="11.5">runs on any frontier model</text>
+
+              <g stroke="#5d6475" stroke-width="1.6" fill="none">
+                <path d="M760 167 C 782 167, 782 72, 800 72" marker-end="url(#ah)"/>
+                <path d="M760 167 L 800 167" marker-end="url(#ah)"/>
+                <path d="M760 167 C 782 167, 782 262, 800 262" marker-end="url(#ah)"/>
+              </g>
+              <text x="1000" y="16" text-anchor="end" fill="#7fb4f0" font-size="12" font-weight="700" letter-spacing="1.5">WHO USES IT</text>
+              <g>
+                <rect x="802" y="40" width="198" height="64" rx="10" fill="#e9e9ee"/>
+                <text x="818" y="66" fill="#0f1115" font-size="15" font-weight="700">Ask</text>
+                <text x="818" y="88" fill="#55555c" font-size="12.5">students, inside Canvas</text>
+                <rect x="802" y="135" width="198" height="64" rx="10" fill="#e9e9ee"/>
+                <text x="818" y="161" fill="#0f1115" font-size="15" font-weight="700">Triage</text>
+                <text x="818" y="183" fill="#55555c" font-size="12.5">draft forum replies for staff</text>
+                <rect x="802" y="230" width="198" height="64" rx="10" fill="#e9e9ee"/>
+                <text x="818" y="256" fill="#0f1115" font-size="15" font-weight="700">Digest</text>
+                <text x="818" y="278" fill="#55555c" font-size="12.5">weekly report to staff</text>
+              </g>
+
+              <rect x="302" y="330" width="698" height="54" rx="10" fill="none" stroke="#2f3440" stroke-dasharray="5 5"/>
+              <text x="651" y="362" text-anchor="middle" fill="#a3a3ab" font-size="13"><tspan fill="#e9e9ee" font-weight="650">Instructor controls:</tspan> sources it reads · hints-only assignments · who sees what · off switch</text>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="mock-row">
+          <!-- Ask -->
+          <figure class="mock-fig">
+            <div class="screen chat">
+              <div class="screen-bar"><i></i><i></i><i></i><span>Canvas · EECS 367 · Lantern</span></div>
+              <div class="msg me">My FSM works in <code>make demo</code>, but on the real RX200 it never leaves the first state. Why?</div>
+              <div class="msg bot">
+                On the arm, a servo that carries weight parks a few hundredths of a radian short of its
+                goal. If your arrival test uses a small ε, the arm never counts as arrived. The driver
+                guide recommends ε of at least 0.08, and the sample choreography uses 0.1. Check
+                <code>epsilon</code> in your FSM file.
+                <div class="cites"><span>RX200 driver guide · choreographies</span><span>Piazza @318 · instructor</span><span>Lecture 14 · 38:20</span></div>
+              </div>
+              <div class="msg me">ok can you just write my <code>jacobian()</code> for Project 4?</div>
+              <div class="msg bot">
+                Project 4 is still open, so I can give hints but not code. Start with one column: for a
+                revolute joint, it's how fast the gripper moves when only that joint turns,
+                <code>z × (p_gripper − p_joint)</code>. Want to explain the first column back to me?
+                <div class="cites"><span class="policy">Instructor setting: P4 hints only</span><span>Lecture 16 slides · p. 12</span></div>
+              </div>
+            </div>
+            <figcaption><b>Ask.</b> Answers come with their sources, so students can check them. On an
+              open assignment it gives hints, not code. <span class="illus">Mock-up</span></figcaption>
+          </figure>
+
+          <div class="mock-stack">
+            <!-- Triage -->
+            <figure class="mock-fig">
+              <div class="screen triage">
+                <div class="screen-bar"><i></i><i></i><i></i><span>Piazza · new post @431</span></div>
+                <p class="q">Euler vs RK4 — why does my double pendulum explode?</p>
+                <div class="flag">Likely duplicate of <b>@289</b> (instructor-endorsed) and 3 posts this week</div>
+                <div class="draft">
+                  <span class="tag-draft">Draft reply · waiting for staff</span>
+                  Explicit Euler adds a little energy on every step of an oscillating system, so the
+                  swing grows. RK4's error per step is far smaller. Full explanation in @289, and the
+                  energy plot from Lecture 9 shows both.
+                </div>
+                <div class="btns"><span class="primary">Approve and post</span><span>Edit</span><span>Dismiss</span></div>
+              </div>
+              <figcaption><b>Triage.</b> Nothing reaches the forum until a staff member approves it.
+                <span class="illus">Mock-up</span></figcaption>
+            </figure>
+
+            <!-- Digest -->
+            <figure class="mock-fig">
+              <div class="screen digest">
+                <div class="screen-bar"><i></i><i></i><i></i><span>Staff digest · week 11</span></div>
+                <div class="kpis">
+                  <div><b>312</b><span>questions</span></div>
+                  <div><b>241</b><span>answered, cited</span></div>
+                  <div><b>19</b><span>sent to staff</span></div>
+                </div>
+                <p class="sub">Where students are stuck</p>
+                <ul class="topics">
+                  <li><span style="--w:100%"></span>Quaternion vs roll-pitch-yaw order (P3)<em>47</em></li>
+                  <li><span style="--w:47%"></span>ε on the real arm<em>22</em></li>
+                  <li><span style="--w:32%"></span>advertise before publish<em>15</em></li>
+                </ul>
+                <p class="sub">Suggested action</p>
+                <p class="action">Most-rewatched: Lecture 15, 12:40–19:05. Consider a 10-minute recap on
+                  quaternion composition before the P3 deadline.</p>
+              </div>
+              <figcaption><b>Digest.</b> Topics are reported as counts. Staff see what students are
+                asking, not who asked. <span class="illus">Mock-up · numbers are illustrative</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="guards">
+          <div><b>Cites its sources</b><p>Every answer links the slide, the thread or the lecture timestamp it came from.</p></div>
+          <div><b>Follows course policy</b><p>The instructor marks which assignments get hints only. It never writes graded code.</p></div>
+          <div><b>Knows when to stop</b><p>If the course material doesn't settle a question, it says so and passes the question to the staff.</p></div>
+          <div><b>Student data stays private</b><p>It runs under the university's data agreement. Student questions are never used for training.</p></div>
+        </div>
+      </div>
+
+      <!-- ---------------------------------------------------- 03 return -->
+      <div class="pitch-block">
+        <p class="step-label"><span>03</span>The return</p>
+        <h3>Measured from the first pilot term</h3>
+        <p>
+          The return is better learning and recovered staff time, and both can be measured from the
+          first term. A controlled pilot also produces new knowledge: whether course-grounded AI help
+          actually changes how much students learn, not just how satisfied they are.
+        </p>
+        <div class="table-wrap">
+          <table class="roi">
+            <thead><tr><th>What we measure</th><th>How</th><th>Pilot target</th></tr></thead>
+            <tbody>
+              <tr><td>Time to a first answer</td><td>Timestamps of Lantern answers vs. forum replies</td><td>Under a minute, at any hour</td></tr>
+              <tr><td>Answer quality</td><td>Staff grade a random sample each week for correctness and citations</td><td>95% or more rated correct</td></tr>
+              <tr><td>Staff time recovered</td><td>Duplicate posts it resolves × median staff reply time</td><td>10+ hours a week in a 400-student course</td></tr>
+              <tr><td>Office-hours wait</td><td>Queue logs, deadline weeks before and after</td><td>Shorter peak wait</td></tr>
+              <tr><td>Learning</td><td>Sections with and without Lantern: exam scores and drop/fail rates</td><td>A published result, either way</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="roi-cols">
+          <div class="calc">
+            <p class="sub">Back-of-the-envelope, one large course</p>
+            <div class="calc-row"><span>400 students × 1 question a week</span><b>400 questions</b></div>
+            <div class="calc-row"><span>× 30% answered without staff</span><b>120 questions</b></div>
+            <div class="calc-row"><span>× 5 minutes each</span><b>10 staff hours a week</b></div>
+            <div class="calc-row total"><span>× 14-week term</span><b>140 hours</b></div>
+            <p class="note">About half of a 20-hour-a-week TA's term, spent on new questions instead
+              of repeated ones. These are assumptions, not measurements; the pilot measures them.</p>
+          </div>
+          <div class="model">
+            <p class="sub">Business model</p>
+            <p>The university pays, not the students: a per-enrollment license for each course
+              that turns it on, so every student in the class gets the same help. Lantern installs
+              as a standard Canvas app, so any Canvas school can add it without custom integration work.</p>
+            <ol class="roadmap">
+              <li><b>Pilot.</b> Three courses for one term. Staff approve every forum draft.</li>
+              <li><b>Measure.</b> A/B results, staff hours and a student survey, published.</li>
+              <li><b>Department.</b> Any course can set itself up in an afternoon.</li>
+              <li><b>Campus, then other schools.</b> Sold as a site license.</li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="pitch-close">
+          I learned robotics in these projects with an AI assistant beside me. What helped most
+          wasn't the code it wrote. It was being quizzed until I could explain every line myself.
+          Lantern gives every student that kind of help, built on their own course's material.
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
