@@ -5,3 +5,6 @@ p6_starter/
 __pycache__/
 raw/
 node_modules/
+
+# Raw voice recording for the pitch (the narrated docs/assets/video/pitch.mp4 is committed)
+tools/pitch/*.webm
